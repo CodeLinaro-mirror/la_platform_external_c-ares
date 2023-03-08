@@ -10,11 +10,11 @@ libdir=@libdir@
 includedir=@includedir@
 
 Name: c-ares
-URL: http://daniel.haxx.se/projects/c-ares/
+URL: http://c-ares.org/
 Description: asynchronous DNS lookup library
 Version: @VERSION@
 Requires: 
 Requires.private: 
-Cflags: -I${includedir}
+Cflags: -I${includedir} @CPPFLAG_CARES_STATICLIB@
 Libs: -L${libdir} -lcares
 Libs.private: @CARES_PRIVATE_LIBS@
