@@ -9,7 +9,7 @@ cc_library(
     ]) + select({
         "@platforms//os:linux": ["include/config_linux/ares_config.h"],
         "@platforms//os:windows": ["include/config_windows/ares_config.h"],
-        "@platforms//os:macos": ["include/config_windows/ares_config.h"],
+        "@platforms//os:macos": ["include/config_darwin/ares_config.h"],
     }),
     defines = [
         "CARES_STATICLIB",
@@ -27,7 +27,7 @@ cc_library(
     ] + select({
         "@platforms//os:linux": ["include/config_linux"],
         "@platforms//os:windows": ["include/config_windows"],
-        "@platforms//os:macos": ["include/config_windows"],
+        "@platforms//os:macos": ["include/config_darwin"],
     }),
     linkopts = select({
         "@platforms//os:windows": ["-defaultlib:ws2_32.lib"],
